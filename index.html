@@ -409,7 +409,10 @@
     gap: 5px;
   }
   .err-msg.show { display: flex; }
-  .err-msg::before { content: '!'; width: 14px; height: 14px; border-radius: 50%; background: #DC2626; color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .err-msg::before { content: "!"; width: 14px; height: 14px; border-radius: 50%; background: #DC2626; color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .hint-msg { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .field input.valid { border-color: #1D9E75; }
+  .field input.invalid { border-color: #DC2626; }
 
   .success-card {
     background: var(--surface);
@@ -507,8 +510,34 @@
         <div class="field"><label>Nombre(s)</label><input type="text" id="nom" placeholder="Ana" autocomplete="given-name"></div>
         <div class="field"><label>Apellidos</label><input type="text" id="ape" placeholder="García Martínez" autocomplete="family-name"></div>
       </div>
-      <div class="field"><label>Correo electrónico</label><input type="email" id="eml" placeholder="ana@empresa.com" autocomplete="email"></div>
-      <div class="field"><label>WhatsApp</label><input type="tel" id="wap" placeholder="+52 55 0000 0000" autocomplete="tel"></div>
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" id="eml" placeholder="ana@empresa.com" autocomplete="email" oninput="validarCorreo()">
+        <div class="err-msg" id="eml-err">Ingresa un correo válido (ej. nombre@dominio.com).</div>
+      </div>
+      <div class="field">
+        <label>Confirma tu correo</label>
+        <input type="email" id="eml2" placeholder="ana@empresa.com" autocomplete="off" oninput="validarCorreo2()">
+        <div class="err-msg" id="eml2-err">Los correos no coinciden.</div>
+      </div>
+      <div class="field">
+        <label>WhatsApp</label>
+        <div style="display:grid;grid-template-columns:130px 1fr;gap:8px;">
+          <select id="wap-code" style="height:44px;padding:0 10px;font-family:inherit;font-size:14px;color:var(--text);background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);outline:none;cursor:pointer;">
+            <option value="52">🇲🇽 +52</option>
+            <option value="1">🇺🇸 +1</option>
+            <option value="34">🇪🇸 +34</option>
+            <option value="54">🇦🇷 +54</option>
+            <option value="57">🇨🇴 +57</option>
+            <option value="56">🇨🇱 +56</option>
+            <option value="51">🇵🇪 +51</option>
+            <option value="55">🇧🇷 +55</option>
+          </select>
+          <input type="tel" id="wap" placeholder="5512345678" maxlength="10" inputmode="numeric" oninput="soloDigitos(this)" style="height:44px;padding:0 14px;font-family:inherit;font-size:15px;color:var(--text);background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--radius-sm);outline:none;transition:border-color 0.2s;">
+        </div>
+        <div class="hint-msg">10 dígitos sin espacios ni guiones.</div>
+        <div class="err-msg" id="wap-err">Ingresa exactamente 10 dígitos.</div>
+      </div>
       <div class="field"><label>Empresa u organización <span class="opt">(opcional)</span></label><input type="text" id="emp" placeholder="Freelance, startup, empresa..."></div>
     </div>
     <div class="card">
@@ -750,13 +779,46 @@ function selPlan(el, p) {
   document.getElementById('pe').classList.remove('show');
 }
 
+function soloDigitos(el) {
+  el.value = el.value.replace(/[^0-9]/g, '');
+  const err = document.getElementById('wap-err');
+  if (el.value.length === 10) { el.classList.add('valid'); el.classList.remove('invalid'); err.classList.remove('show'); }
+  else { el.classList.remove('valid'); }
+}
+
+function validarCorreo() {
+  const el = document.getElementById('eml');
+  const err = document.getElementById('eml-err');
+  const val = el.value.trim();
+  const ok = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(val);
+  if (val.length === 0) { el.classList.remove('valid','invalid'); err.classList.remove('show'); return; }
+  if (ok) { el.classList.add('valid'); el.classList.remove('invalid'); err.classList.remove('show'); }
+  else { el.classList.add('invalid'); el.classList.remove('valid'); err.classList.add('show'); }
+  validarCorreo2();
+}
+
+function validarCorreo2() {
+  const el2 = document.getElementById('eml2');
+  const err2 = document.getElementById('eml2-err');
+  const v1 = document.getElementById('eml').value.trim();
+  const v2 = el2.value.trim();
+  if (v2.length === 0) { el2.classList.remove('valid','invalid'); err2.classList.remove('show'); return; }
+  if (v1 === v2) { el2.classList.add('valid'); el2.classList.remove('invalid'); err2.classList.remove('show'); }
+  else { el2.classList.add('invalid'); el2.classList.remove('valid'); err2.classList.add('show'); }
+}
+
 function goStep(n) {
   if (n === 2) {
     const nom = document.getElementById('nom').value.trim();
     const ape = document.getElementById('ape').value.trim();
     const eml = document.getElementById('eml').value.trim();
+    const eml2 = document.getElementById('eml2').value.trim();
     const wap = document.getElementById('wap').value.trim();
-    if (!nom || !ape || !eml || !wap) { alert('Por favor completa nombre, apellidos, correo y WhatsApp.'); return; }
+    const emailOk = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(eml);
+    if (!nom || !ape) { alert('Por favor completa nombre y apellidos.'); return; }
+    if (!emailOk) { document.getElementById('eml-err').classList.add('show'); document.getElementById('eml').classList.add('invalid'); document.getElementById('eml').focus(); return; }
+    if (eml !== eml2) { document.getElementById('eml2-err').classList.add('show'); document.getElementById('eml2').classList.add('invalid'); document.getElementById('eml2').focus(); return; }
+    if (wap.length !== 10) { document.getElementById('wap-err').classList.add('show'); document.getElementById('wap').classList.add('invalid'); document.getElementById('wap').focus(); return; }
     if (!plan) { document.getElementById('pe').classList.add('show'); return; }
   }
   if (n === 3) {
@@ -770,7 +832,9 @@ function goStep(n) {
     document.getElementById('sn').textContent = document.getElementById('nom').value + ' ' + document.getElementById('ape').value;
     document.getElementById('sp2').textContent = plan;
     document.getElementById('se2').textContent = document.getElementById('eml').value;
-    document.getElementById('sw2').textContent = document.getElementById('wap').value;
+    const _code = document.getElementById('wap-code').value.replace('-ca','');
+    const _num = document.getElementById('wap').value.trim();
+    document.getElementById('sw2').textContent = '+' + _code + ' ' + _num;
     document.getElementById('sf').textContent = now.toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
   }
   document.querySelectorAll('.step-wrap').forEach(s => s.classList.remove('active'));
@@ -832,7 +896,9 @@ async function submitForm() {
   const nombre = document.getElementById('nom').value.trim();
   const apellidos = document.getElementById('ape').value.trim();
   const email = document.getElementById('eml').value.trim();
-  const whatsapp = document.getElementById('wap').value.trim();
+  const wapCode = document.getElementById('wap-code').value.replace('-ca','');
+  const wapNum = document.getElementById('wap').value.trim();
+  const whatsapp = '+' + wapCode + wapNum;
   const empresa = document.getElementById('emp').value.trim();
   const now = new Date();
   const fechaStr = now.toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
