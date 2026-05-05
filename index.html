@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro · Dos Amigos Cowork</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand: #1A3A5C;
+    --brand-mid: #2E75B6;
+    --brand-light: #E8F0F7;
+    --accent-soft: #EBF3FA;
+    --green: #1D9E75;
+    --green-soft: #E1F5EE;
+    --text: #1A1A1A;
+    --muted: #6B7280;
+    --border: #E5EAF0;
+    --surface: #FFFFFF;
+    --surface2: #F7F9FC;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow: 0 1px 3px rgba(26,58,92,0.08), 0 4px 16px rgba(26,58,92,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0F4F8;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(46,117,182,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(29,158,117,0.05) 0%, transparent 50%);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--text);
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .page-header .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .logo-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--brand-mid);
+  }
+  .logo-dot:first-child { background: var(--brand); }
+  .logo-dot:last-child { background: var(--green); }
+  .page-header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 500;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .page-header p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .progress-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+  .pb-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+  }
+  .pb-step::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+  }
+  .pb-step:last-child::after { display: none; }
+  .pb-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+  }
+  .pb-step.done .pb-dot { background: var(--brand-mid); border-color: var(--brand-mid); color: white; }
+  .pb-step.active .pb-dot { background: var(--brand); border-color: var(--brand); color: white; box-shadow: 0 0 0 4px rgba(26,58,92,0.12); }
+  .pb-step.done::after { background: var(--brand-mid); }
+  .pb-label { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .pb-step.active .pb-label { color: var(--brand); font-weight: 500; }
+  .pb-step.done .pb-label { color: var(--brand-mid); }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 1.75rem;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.4s 0.15s ease both;
+  }
+
+  .card-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .field { margin-bottom: 1.25rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field .opt { font-weight: 400; opacity: 0.6; }
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel] {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field input:focus {
+    border-color: var(--brand-mid);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.1);
+    background: white;
+  }
+  .field input::placeholder { color: #B0B8C4; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .field-row { grid-template-columns: 1fr; } }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) { .plan-grid { grid-template-columns: 1fr; } }
+  .plan-opt {
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface2);
+    user-select: none;
+  }
+  .plan-opt:hover { border-color: var(--brand-mid); background: var(--accent-soft); }
+  .plan-opt.selected { border-color: var(--brand-mid); background: var(--accent-soft); }
+  .plan-opt .pi { font-size: 20px; margin-bottom: 6px; display: block; }
+  .plan-opt .pn { font-size: 14px; font-weight: 500; color: var(--brand); }
+  .plan-opt .pd { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .plan-opt.selected .pn { color: var(--brand-mid); }
+
+  .doc-wrap {
+    position: relative;
+    margin-bottom: 1rem;
+  }
+  .doc-scroll {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    height: 320px;
+    overflow-y: auto;
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.75;
+    scroll-behavior: smooth;
+  }
+  .doc-scroll::-webkit-scrollbar { width: 4px; }
+  .doc-scroll::-webkit-scrollbar-track { background: transparent; }
+  .doc-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .doc-scroll h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--brand);
+    margin: 1.25rem 0 0.5rem;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .doc-scroll h3:first-child { margin-top: 0; }
+  .doc-scroll ul { padding-left: 1.25rem; }
+  .doc-scroll li { margin-bottom: 5px; }
+  .doc-scroll p { margin-bottom: 0.6rem; }
+  .doc-scroll strong { color: var(--brand); }
+  .doc-fade {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 48px;
+    background: linear-gradient(transparent, var(--surface2));
+    pointer-events: none;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  }
+  .accept-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-size: 14px;
+    color: var(--text);
+    user-select: none;
+  }
+  .accept-row:has(input:checked) { border-color: var(--brand-mid); }
+  .accept-row input[type=checkbox] {
+    width: 18px; height: 18px;
+    cursor: pointer;
+    accent-color: var(--brand-mid);
+    flex-shrink: 0;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--surface); color: var(--brand); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  canvas#sig-pad {
+    width: 100%;
+    height: 150px;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    cursor: crosshair;
+    touch-action: none;
+    display: block;
+  }
+  canvas#sig-pad:active { border-color: var(--brand-mid); }
+  .sig-hint { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+  .sig-clear { background: none; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--muted); text-decoration: underline; }
+
+  .sig-typed {
+    width: 100%;
+    height: 56px;
+    padding: 0 14px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--brand);
+    background: var(--surface2);
+    border: 1.5px dashed var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .sig-typed:focus { border-color: var(--brand-mid); background: white; }
+  .sig-typed::placeholder { color: #C0CBDA; font-size: 18px; }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row .sr-label { color: var(--muted); }
+  .summary-row .sr-value { font-weight: 500; color: var(--brand); text-align: right; max-width: 60%; }
+  .sr-ok { color: var(--green) !important; }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: var(--brand);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:hover { background: #162F4A; }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .btn-ghost {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: var(--surface2); }
+
+  .loading-state {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 1rem;
+    border: 1px solid var(--border);
+  }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--brand-mid);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .err-msg {
+    font-size: 12px;
+    color: #DC2626;
+    margin-top: 6px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+  }
+  .err-msg.show { display: flex; }
+  .err-msg::before { content: '!'; width: 14px; height: 14px; border-radius: 50%; background: #DC2626; color: white; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  .success-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 3rem 2rem;
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+  }
+  .check-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--green-soft);
+    border: 2px solid rgba(29,158,117,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+  .check-circle svg { width: 30px; height: 30px; }
+  .success-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--brand);
+    margin-bottom: 0.5rem;
+  }
+  .success-card .sub { font-size: 15px; color: var(--muted); line-height: 1.6; margin-bottom: 2rem; }
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 400px) { .action-grid { grid-template-columns: 1fr; } }
+  .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .action-btn:hover { opacity: 0.85; }
+  .action-btn:active { transform: scale(0.98); }
+  .action-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .action-btn.email { background: var(--accent-soft); color: var(--brand-mid); border-color: rgba(46,117,182,0.3); }
+  .action-btn.whatsapp { background: #F0FAF5; color: #0F6E56; border-color: rgba(29,158,117,0.3); }
+  .success-footer { font-size: 12px; color: var(--muted); margin-top: 1.5rem; line-height: 1.7; }
+
+  .step-wrap { display: none; }
+  .step-wrap.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+  footer a { color: var(--brand-mid); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="logo-mark">
+    <div class="logo-dot"></div>
+    <div class="logo-dot"></div>
+    <div class="logo-dot"></div>
+  </div>
+  <h1>Dos Amigos Cowork</h1>
+  <p>Registro de usuario · Aceptación de términos y condiciones</p>
+</div>
+
+<div class="container">
+
+  <div class="progress-bar" id="pb">
+    <div class="pb-step active" id="ps1"><div class="pb-dot">1</div><div class="pb-label">Datos</div></div>
+    <div class="pb-step" id="ps2"><div class="pb-dot">2</div><div class="pb-label">Términos</div></div>
+    <div class="pb-step" id="ps3"><div class="pb-dot">3</div><div class="pb-label">Reglamento</div></div>
+    <div class="pb-step" id="ps4"><div class="pb-dot">4</div><div class="pb-label">Firma</div></div>
+  </div>
+
+  <div class="step-wrap active" id="step1">
+    <div class="card">
+      <div class="card-label">Datos personales</div>
+      <div class="field-row">
+        <div class="field"><label>Nombre(s)</label><input type="text" id="nom" placeholder="Ana" autocomplete="given-name"></div>
+        <div class="field"><label>Apellidos</label><input type="text" id="ape" placeholder="García Martínez" autocomplete="family-name"></div>
+      </div>
+      <div class="field"><label>Correo electrónico</label><input type="email" id="eml" placeholder="ana@empresa.com" autocomplete="email"></div>
+      <div class="field"><label>WhatsApp</label><input type="tel" id="wap" placeholder="+52 55 0000 0000" autocomplete="tel"></div>
+      <div class="field"><label>Empresa u organización <span class="opt">(opcional)</span></label><input type="text" id="emp" placeholder="Freelance, startup, empresa..."></div>
+    </div>
+    <div class="card">
+      <div class="card-label">Modalidad de servicio</div>
+      <div class="plan-grid" id="pg">
+        <div class="plan-opt" onclick="selPlan(this,'Hot Desk')">
+          <span class="pi">💼</span><div class="pn">Hot Desk</div><div class="pd">Escritorio flexible</div>
+        </div>
+        <div class="plan-opt" onclick="selPlan(this,'Oficina Privada')">
+          <span class="pi">🚪</span><div class="pn">Oficina Privada</div><div class="pd">Espacio exclusivo</div>
+        </div>
+        <div class="plan-opt" onclick="selPlan(this,'Sala de Juntas')">
+          <span class="pi">🗓️</span><div class="pn">Sala de Juntas</div><div class="pd">Por reservación</div>
+        </div>
+        <div class="plan-opt" onclick="selPlan(this,'Oficina Virtual')">
+          <span class="pi">📬</span><div class="pn">Oficina Virtual</div><div class="pd">Domicilio fiscal</div>
+        </div>
+      </div>
+      <div class="err-msg" id="pe">Selecciona una modalidad para continuar.</div>
+    </div>
+    <button class="btn-primary" onclick="goStep(2)">Continuar →</button>
+  </div>
+
+  <div class="step-wrap" id="step2">
+    <div class="card">
+      <div class="card-label">Términos y condiciones</div>
+      <div class="doc-wrap">
+        <div class="doc-scroll" id="tyc-scroll">
+          <p>Al acceder, utilizar o contratar cualquier servicio o espacio de <strong>Dos Amigos Cowork</strong>, el usuario acepta en su totalidad los presentes Términos y Condiciones, los cuales tienen carácter vinculante.</p>
+          <h3>1. Aceptación de los términos</h3>
+          <p>La aceptación se perfecciona mediante firma electrónica, rúbrica física, o cualquier acto inequívoco de voluntad que demuestre el consentimiento del usuario.</p>
+          <h3>2. Modalidades de servicio</h3>
+          <p><strong>Hot Desk:</strong> Uso de un espacio no asignado dentro de las áreas comunes, bajo el principio de "llegar y dejar limpio".</p>
+          <p><strong>Oficina Privada:</strong> Espacio cerrado de uso exclusivo durante el período contratado. Acceso fuera de horario requiere coordinación previa.</p>
+          <p><strong>Sala de Juntas:</strong> Disponible mediante reservación con al menos 24 horas de anticipación.</p>
+          <p><strong>Oficina Virtual:</strong> Uso de la dirección como domicilio fiscal o comercial. Sujeto a obligaciones de identificación conforme a LFPIORPI.</p>
+          <p><strong>Membresías Mensuales:</strong> Acceso recurrente conforme a las condiciones del plan seleccionado.</p>
+          <h3>3. Obligaciones del usuario</h3>
+          <ul>
+            <li>Respetar en todo momento el Reglamento Interno del Espacio.</li>
+            <li>Hacer uso responsable y cuidadoso de instalaciones, mobiliario y equipos.</li>
+            <li>Cubrir oportunamente los pagos de servicios contratados.</li>
+            <li>Tratar con respeto a otros usuarios, visitantes y personal.</li>
+            <li>No ceder, subarrendar ni transferir el uso del espacio sin autorización escrita.</li>
+          </ul>
+          <h3>4. Uso permitido y restricciones</h3>
+          <ul>
+            <li>Prohibidas actividades ilegales o contrarias a la normativa vigente.</li>
+            <li>No generar ruido excesivo en las áreas de trabajo.</li>
+            <li>Mascotas solo con reservación previa (máximo 1 por día).</li>
+            <li>Prohibida la introducción de armas o sustancias controladas.</li>
+            <li>Prohibido alterar o dañar el mobiliario e infraestructura del Espacio.</li>
+          </ul>
+          <h3>5. Visitas y acompañantes</h3>
+          <ul>
+            <li>Hot Desk: 1 invitado por mes sin costo adicional.</li>
+            <li>Espacios privados: visitas permitidas respetando el reglamento.</li>
+            <li>El usuario es responsable del comportamiento de sus visitas.</li>
+          </ul>
+          <h3>6. Responsabilidad sobre objetos personales</h3>
+          <p>Dos Amigos Cowork no asume responsabilidad por pérdida, robo, daño o extravío de objetos personales dentro de las instalaciones.</p>
+          <h3>7. Derecho de admisión y continuación del servicio</h3>
+          <p>Dos Amigos Cowork se reserva el derecho de admisión y de discontinuar el servicio por incumplimiento, falta de pago o conductas inapropiadas.</p>
+          <h3>8. Privacidad y tratamiento de datos</h3>
+          <p>Los datos personales se tratan conforme al Aviso de Privacidad disponible en el Espacio.</p>
+          <h3>9. Modificaciones</h3>
+          <p>Los cambios a estos Términos serán comunicados con al menos 15 días naturales de anticipación.</p>
+          <h3>10. Jurisdicción y ley aplicable</h3>
+          <p>Las partes se someten a las leyes del Estado de Hidalgo y a la jurisdicción de los tribunales competentes de Tulancingo.</p>
+        </div>
+        <div class="doc-fade"></div>
+      </div>
+      <label class="accept-row">
+        <input type="checkbox" id="ct">
+        He leído y acepto los Términos y Condiciones de Dos Amigos Cowork
+      </label>
+      <div class="err-msg" id="te">Debes aceptar los Términos y Condiciones para continuar.</div>
+    </div>
+    <button class="btn-primary" onclick="goStep(3)">Continuar →</button>
+    <button class="btn-ghost" onclick="goStep(1)">← Regresar</button>
+  </div>
+
+  <div class="step-wrap" id="step3">
+    <div class="card">
+      <div class="card-label">Reglamento interno</div>
+      <div class="doc-wrap">
+        <div class="doc-scroll">
+          <h3>1. Horarios</h3>
+          <ul>
+            <li>El Espacio opera de lunes a viernes de 8:00 a 20:00 horas.</li>
+            <li>Acceso fuera de este horario requiere acuerdo previo por escrito.</li>
+            <li>Se solicita puntualidad al retirarse al momento del cierre.</li>
+          </ul>
+          <h3>2. Áreas de trabajo</h3>
+          <ul>
+            <li>Mantener conversación moderada en todo momento.</li>
+            <li>Llamadas y videollamadas extensas: usar áreas designadas.</li>
+            <li>No reproducir audio sin audífonos.</li>
+            <li>Dejar el escritorio limpio y ordenado al retirarse.</li>
+          </ul>
+          <h3>3. Cafetería y terraza</h3>
+          <ul>
+            <li>Conversación y actividades de esparcimiento bienvenidas.</li>
+            <li>Lavar utensilios de cocina inmediatamente después de usarlos.</li>
+            <li>No dejar alimentos o bebidas sin atender en áreas comunes.</li>
+            <li>Depositar residuos en los contenedores correctos.</li>
+          </ul>
+          <h3>4. Limpieza y orden general</h3>
+          <ul>
+            <li>Cada usuario es responsable de mantener limpia su área de uso.</li>
+            <li>No dejar objetos personales en áreas comunes al concluir.</li>
+            <li>Los espacios deben quedar en las mismas condiciones en que se encontraron.</li>
+            <li>Reportar derrames o daños al personal de inmediato.</li>
+          </ul>
+          <h3>5. Mascotas</h3>
+          <ul>
+            <li>Requieren reservación previa.</li>
+            <li>Máximo 1 mascota por día en el Espacio.</li>
+            <li>Deben permanecer bajo control y supervisión de su dueño en todo momento.</li>
+            <li>El dueño responde por cualquier daño o incidente.</li>
+          </ul>
+          <h3>6. Visitas e invitados</h3>
+          <ul>
+            <li>Hot Desk: 1 invitado por mes sin costo adicional.</li>
+            <li>Espacios privados: visitas permitidas respetando el reglamento.</li>
+            <li>El usuario anfitrión responde por el comportamiento de sus invitados.</li>
+          </ul>
+          <h3>7. Uso de tecnología e infraestructura</h3>
+          <ul>
+            <li>Internet de uso compartido. Prohibido para actividades ilegales o descarga masiva.</li>
+            <li>Equipos del Espacio deben usarse con cuidado. Daños por mal uso serán cobrados.</li>
+            <li>Apagar o desconectar equipos compartidos al terminar.</li>
+          </ul>
+          <h3>8. Seguridad</h3>
+          <ul>
+            <li>Prohibido compartir claves de acceso con terceros no autorizados.</li>
+            <li>En emergencias, seguir indicaciones del personal y rutas de evacuación.</li>
+            <li>Prohibido el ingreso de armas o sustancias controladas.</li>
+          </ul>
+          <h3>9. Conducta y convivencia</h3>
+          <ul>
+            <li>Trato respetuoso hacia todos los miembros de la comunidad y personal.</li>
+            <li>No se tolerarán conductas discriminatorias, acoso ni violencia.</li>
+          </ul>
+          <h3>10. Sanciones</h3>
+          <p>El incumplimiento puede resultar en: apercibimiento verbal o escrito, restricción temporal de acceso, cancelación de membresía sin reembolso, o cobro de daños y perjuicios.</p>
+        </div>
+        <div class="doc-fade"></div>
+      </div>
+      <label class="accept-row">
+        <input type="checkbox" id="cr">
+        He leído y acepto el Reglamento Interno de Dos Amigos Cowork
+      </label>
+      <div class="err-msg" id="re">Debes aceptar el Reglamento Interno para continuar.</div>
+    </div>
+    <button class="btn-primary" onclick="goStep(4)">Continuar →</button>
+    <button class="btn-ghost" onclick="goStep(2)">← Regresar</button>
+  </div>
+
+  <div class="step-wrap" id="step4">
+    <div class="card">
+      <div class="card-label">Firma electrónica</div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="swTab('draw')">Dibuja tu firma</button>
+        <button class="tab-btn" onclick="swTab('type')">Escribe tu nombre</button>
+      </div>
+      <div class="tab-content active" id="td">
+        <canvas id="sig-pad"></canvas>
+        <div class="sig-hint">
+          <span>Firma con el dedo o el cursor</span>
+          <button class="sig-clear" onclick="clrSig()">Limpiar firma</button>
+        </div>
+      </div>
+      <div class="tab-content" id="tt">
+        <input type="text" class="sig-typed" id="st" placeholder="Tu nombre completo" autocomplete="name">
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">Escribe tu nombre completo como firma electrónica.</p>
+      </div>
+      <div class="err-msg" id="se">Por favor proporciona tu firma antes de continuar.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Resumen de aceptación</div>
+      <div class="summary-row"><span class="sr-label">Nombre</span><span class="sr-value" id="sn">—</span></div>
+      <div class="summary-row"><span class="sr-label">Modalidad</span><span class="sr-value" id="sp2">—</span></div>
+      <div class="summary-row"><span class="sr-label">Correo</span><span class="sr-value" id="se2">—</span></div>
+      <div class="summary-row"><span class="sr-label">WhatsApp</span><span class="sr-value" id="sw2">—</span></div>
+      <div class="summary-row"><span class="sr-label">Fecha y hora</span><span class="sr-value" id="sf">—</span></div>
+      <div class="summary-row"><span class="sr-label">Términos y Condiciones</span><span class="sr-value sr-ok">✓ Aceptados</span></div>
+      <div class="summary-row"><span class="sr-label">Reglamento Interno</span><span class="sr-value sr-ok">✓ Aceptado</span></div>
+    </div>
+    <button class="btn-primary" id="bsub" onclick="submitForm()">Confirmar y firmar</button>
+    <div class="loading-state" id="ldg"><div class="spinner"></div>Guardando registro y enviando correo de confirmación...</div>
+    <div class="err-msg" id="ferr" style="justify-content:center;margin-top:8px;">Ocurrió un error al enviar. Intenta de nuevo.</div>
+    <button class="btn-ghost" onclick="goStep(3)">← Regresar</button>
+  </div>
+
+  <div class="step-wrap" id="step5">
+    <div class="success-card">
+      <div class="check-circle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1D9E75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h2>¡Registro completado!</h2>
+      <p class="sub">Tu aceptación quedó registrada en nuestro sistema.<br>Te enviamos una confirmación a tu correo electrónico.</p>
+      <div class="action-grid">
+        <a class="action-btn email" id="bem" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          Reenviar correo
+        </a>
+        <a class="action-btn whatsapp" id="bwa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.142 1.54 5.893L.057 23.57a.75.75 0 00.921.906l5.876-1.541A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.944 9.944 0 01-5.058-1.374l-.363-.217-3.735.98.997-3.638-.238-.376A9.944 9.944 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Enviar por WhatsApp
+        </a>
+      </div>
+      <p class="success-footer">
+        Dos Amigos Cowork · Tulancingo, Hidalgo<br>
+        <a href="mailto:dosamigoscowork@gmail.com">dosamigoscowork@gmail.com</a> · +52 55 5298 7034
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Dos Amigos Cowork · Tulancingo, Hidalgo, México<br>
+  <a href="mailto:dosamigoscowork@gmail.com">dosamigoscowork@gmail.com</a> · +52 55 5298 7034
+</footer>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwBE3oITS1RopZVyaDjr-JrfjZ0nFHE-aPDQ47YMY853y5d1uV7Wv3TJw1ugVyqyn7Okg/exec';
+let plan = '';
+let sigDrawn = false;
+let sigMode = 'draw';
+
+function selPlan(el, p) {
+  document.querySelectorAll('.plan-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  plan = p;
+  document.getElementById('pe').classList.remove('show');
+}
+
+function goStep(n) {
+  if (n === 2) {
+    const nom = document.getElementById('nom').value.trim();
+    const ape = document.getElementById('ape').value.trim();
+    const eml = document.getElementById('eml').value.trim();
+    const wap = document.getElementById('wap').value.trim();
+    if (!nom || !ape || !eml || !wap) { alert('Por favor completa nombre, apellidos, correo y WhatsApp.'); return; }
+    if (!plan) { document.getElementById('pe').classList.add('show'); return; }
+  }
+  if (n === 3) {
+    if (!document.getElementById('ct').checked) { document.getElementById('te').classList.add('show'); return; }
+    document.getElementById('te').classList.remove('show');
+  }
+  if (n === 4) {
+    if (!document.getElementById('cr').checked) { document.getElementById('re').classList.add('show'); return; }
+    document.getElementById('re').classList.remove('show');
+    const now = new Date();
+    document.getElementById('sn').textContent = document.getElementById('nom').value + ' ' + document.getElementById('ape').value;
+    document.getElementById('sp2').textContent = plan;
+    document.getElementById('se2').textContent = document.getElementById('eml').value;
+    document.getElementById('sw2').textContent = document.getElementById('wap').value;
+    document.getElementById('sf').textContent = now.toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
+  }
+  document.querySelectorAll('.step-wrap').forEach(s => s.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  for (let i = 1; i <= 4; i++) {
+    const ps = document.getElementById('ps' + i);
+    if (!ps) continue;
+    ps.classList.remove('active', 'done');
+    if (i < n) ps.classList.add('done');
+    else if (i === n) ps.classList.add('active');
+  }
+  if (n === 5) document.getElementById('pb').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function swTab(m) {
+  sigMode = m;
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (i === 0 && m === 'draw') || (i === 1 && m === 'type')));
+  document.getElementById('td').classList.toggle('active', m === 'draw');
+  document.getElementById('tt').classList.toggle('active', m === 'type');
+}
+
+const cv = document.getElementById('sig-pad');
+const cx = cv.getContext('2d');
+let drw = false, lx = 0, ly = 0;
+
+function initCanvas() {
+  cv.width = cv.offsetWidth;
+  cv.height = cv.offsetHeight;
+  cx.strokeStyle = '#1A3A5C';
+  cx.lineWidth = 2.5;
+  cx.lineCap = 'round';
+  cx.lineJoin = 'round';
+}
+
+function gp(e) {
+  const r = cv.getBoundingClientRect();
+  if (e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+cv.addEventListener('mousedown', e => { drw = true; const p = gp(e); lx = p.x; ly = p.y; });
+cv.addEventListener('mousemove', e => { if (!drw) return; const p = gp(e); cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(p.x, p.y); cx.stroke(); lx = p.x; ly = p.y; sigDrawn = true; });
+cv.addEventListener('mouseup', () => drw = false);
+cv.addEventListener('mouseleave', () => drw = false);
+cv.addEventListener('touchstart', e => { e.preventDefault(); drw = true; const p = gp(e); lx = p.x; ly = p.y; }, { passive: false });
+cv.addEventListener('touchmove', e => { e.preventDefault(); if (!drw) return; const p = gp(e); cx.beginPath(); cx.moveTo(lx, ly); cx.lineTo(p.x, p.y); cx.stroke(); lx = p.x; ly = p.y; sigDrawn = true; }, { passive: false });
+cv.addEventListener('touchend', () => drw = false);
+function clrSig() { cx.clearRect(0, 0, cv.width, cv.height); sigDrawn = false; }
+
+async function submitForm() {
+  if (sigMode === 'draw' && !sigDrawn) { document.getElementById('se').classList.add('show'); return; }
+  if (sigMode === 'type' && !document.getElementById('st').value.trim()) { document.getElementById('se').classList.add('show'); return; }
+  document.getElementById('se').classList.remove('show');
+  document.getElementById('ferr').classList.remove('show');
+  document.getElementById('bsub').disabled = true;
+  document.getElementById('ldg').style.display = 'flex';
+
+  const nombre = document.getElementById('nom').value.trim();
+  const apellidos = document.getElementById('ape').value.trim();
+  const email = document.getElementById('eml').value.trim();
+  const whatsapp = document.getElementById('wap').value.trim();
+  const empresa = document.getElementById('emp').value.trim();
+  const now = new Date();
+  const fechaStr = now.toLocaleString('es-MX', { dateStyle: 'long', timeStyle: 'short' });
+
+  const payload = {
+    nombre, apellidos, email, whatsapp, empresa,
+    plan, tyc: true, reglamento: true,
+    tipoFirma: sigMode,
+    timestamp: now.toISOString()
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    const waMsg = encodeURIComponent(
+      `✅ *Dos Amigos Cowork — Confirmación de registro*\n\n` +
+      `Hola ${nombre},\n\n` +
+      `Tu registro fue completado exitosamente.\n\n` +
+      `*Nombre:* ${nombre} ${apellidos}\n` +
+      `*Modalidad:* ${plan}\n` +
+      `*Empresa:* ${empresa || 'No especificada'}\n` +
+      `*Fecha:* ${fechaStr}\n\n` +
+      `Aceptaste los Términos y Condiciones y el Reglamento Interno de Dos Amigos Cowork.\n\n` +
+      `Dudas: dosamigoscowork@gmail.com | +52 55 5298 7034\n\n` +
+      `¡Bienvenido al espacio! 🌿`
+    );
+    document.getElementById('bwa').href = `https://wa.me/525552987034?text=${waMsg}`;
+
+    const mailBody = encodeURIComponent(
+      `Hola ${nombre},\n\n` +
+      `Tu registro en Dos Amigos Cowork ha sido confirmado.\n\n` +
+      `Nombre: ${nombre} ${apellidos}\nModalidad: ${plan}\nEmpresa: ${empresa || '—'}\n` +
+      `Fecha: ${fechaStr}\nTérminos y Condiciones: Aceptados\nReglamento Interno: Aceptado\n\n` +
+      `Para dudas: dosamigoscowork@gmail.com | +52 55 5298 7034\n\n¡Bienvenido!\n— Dos Amigos Cowork`
+    );
+    document.getElementById('bem').href = `mailto:${email}?cc=dosamigoscowork@gmail.com&subject=${encodeURIComponent('Bienvenido a Dos Amigos Cowork — Confirmación de registro')}&body=${mailBody}`;
+
+    document.getElementById('ldg').style.display = 'none';
+    goStep(5);
+  } catch (err) {
+    document.getElementById('ldg').style.display = 'none';
+    document.getElementById('bsub').disabled = false;
+    document.getElementById('ferr').classList.add('show');
+  }
+}
+
+window.addEventListener('load', () => setTimeout(initCanvas, 100));
+window.addEventListener('resize', initCanvas);
+</script>
+</body>
+</html>
